@@ -3,6 +3,9 @@ package com.prueba.gestion_users.controller;
 import com.prueba.gestion_users.service.UserService;
 import com.prueba.gestion_users.dto.RegisterRequest;
 import com.prueba.gestion_users.dto.UserResponse;
+import com.prueba.gestion_users.dto.LoginRequest;
+import com.prueba.gestion_users.dto.LoginResponse;
+import com.prueba.gestion_users.service.JwtService;
 import com.prueba.gestion_users.entity.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,12 +16,15 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final UserService userService;
+    private final JwtService jwtService;
 
-    public AuthController(UserService userService) {
+    public AuthController(UserService userService, JwtService jwtService) {
+
         this.userService = userService;
+        this.jwtService = jwtService;
     }
-
-    @PostMapping("/register")
+;
+    @PostMapping("/register") //endpoint
     //ResponseEntity representa la respuesta http q enviaremos
     //UsRes indica el tipo de objeto que tendrá la resp
     public ResponseEntity<UserResponse> register(
@@ -41,5 +47,20 @@ public class AuthController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+    @PostMapping("/login") //endpoint
+    public ResponseEntity<LoginResponse> login(
+            @RequestBody LoginRequest request) { //recibe las credencials
+
+        User user = userService.loginUser( //las verifica
+                request.getEmail(),
+                request.getPassword()
+        );
+
+        String token = jwtService.generateToken(user.getEmail());
+
+        LoginResponse response = new LoginResponse(token);
+
+        return ResponseEntity.ok(response); //Devolvemos HTTP 200 pk.
     }
 }

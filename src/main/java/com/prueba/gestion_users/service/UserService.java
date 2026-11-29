@@ -24,4 +24,14 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
+    public User loginUser(String email, String password) {
+
+        User user = userRepository.findByEmail(email) //busca al usuario
+                .orElseThrow(() -> new IllegalArgumentException("Correo o contraseña incorrectos"));
+
+        if (!passwordEncoder.matches(password, user.getPassword())) { //compara las contrasenas
+            throw new IllegalArgumentException("Correo o contraseña incorrectos");
+        }
+        return user;
+    }
 }
