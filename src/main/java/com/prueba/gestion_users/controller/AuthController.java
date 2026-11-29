@@ -10,6 +10,7 @@ import com.prueba.gestion_users.entity.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -28,7 +29,7 @@ public class AuthController {
     //ResponseEntity representa la respuesta http q enviaremos
     //UsRes indica el tipo de objeto que tendrá la resp
     public ResponseEntity<UserResponse> register(
-            @RequestBody RegisterRequest request) {
+            @Valid @RequestBody RegisterRequest request) {
 
         User user = new User();
         user.setNombre(request.getNombre());
@@ -50,7 +51,7 @@ public class AuthController {
     }
     @PostMapping("/login") //endpoint
     public ResponseEntity<LoginResponse> login(
-            @RequestBody LoginRequest request) { //recibe las credencials
+           @Valid @RequestBody LoginRequest request) { //recibe las credencials
 
         User user = userService.loginUser( //las verifica
                 request.getEmail(),
