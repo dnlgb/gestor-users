@@ -8,7 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @Configuration
 public class PasswordEncoderConfig {
 
-    @Bean
+    @Bean //registra un obj para que sprn pueda inyectarlo y reutlizarlo
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
