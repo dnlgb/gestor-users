@@ -3,7 +3,7 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection
 } from '@angular/core';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http'; //registra el interceptor en la config http de ang
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';

@@ -12,7 +12,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 public class JwtAuthenticationFilter extends OncePerRequestFilter { //oncerper permite ejecutar nuestro filtro una vez por peticion
-
+//revisa las peticiones que llegan al server
         private final JwtService jwtService;
 
         public JwtAuthenticationFilter(JwtService jwtService) {
