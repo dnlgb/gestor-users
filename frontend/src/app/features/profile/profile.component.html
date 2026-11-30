@@ -1,0 +1,64 @@
+<header class="top-navigation">
+  <a class="app-name" routerLink="/profile">Gestión de usuarios</a>
+  <nav aria-label="Navegación principal">
+    <a class="nav-link active" routerLink="/profile" aria-current="page">Mi perfil</a>
+    <button class="logout-button" type="button" (click)="logout()">Cerrar sesión</button>
+  </nav>
+</header>
+
+<main class="profile-page">
+  <header class="page-heading">
+    <h1>Mi perfil</h1>
+    <p>Consulta y revisa la información de tu cuenta.</p>
+  </header>
+
+  @if (loading()) {
+    <section class="profile-panel loading-state" aria-live="polite">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <span>Cargando perfil...</span>
+    </section>
+  } @else if (errorMessage()) {
+    <section class="profile-panel error-state" role="alert">
+      <div>
+        <h2>No se pudo cargar el perfil</h2>
+        <p>{{ errorMessage() }}</p>
+      </div>
+      <button class="retry-button" type="button" (click)="loadProfile()">Intentar de nuevo</button>
+    </section>
+  } @else if (profile(); as user) {
+    <section class="profile-panel" aria-labelledby="profile-details-title">
+      <header class="panel-heading">
+        <div>
+          <h2 id="profile-details-title">Información del usuario</h2>
+          <p>Datos asociados a tu cuenta.</p>
+        </div>
+      </header>
+
+      <div class="detail-cards">
+        <article class="detail-card">
+          <span class="detail-icon icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.25"></circle><path d="M5.5 19a6.5 6.5 0 0 1 13 0"></path></svg>
+          </span>
+          <span class="detail-label">Nombre</span>
+          <strong>{{ user.nombre }}</strong>
+        </article>
+
+        <article class="detail-card">
+          <span class="detail-icon icon-violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect><path d="m4.5 7 7.5 5.5L19.5 7"></path></svg>
+          </span>
+          <span class="detail-label">Correo electrónico</span>
+          <strong>{{ user.email }}</strong>
+        </article>
+
+        <article class="detail-card">
+          <span class="detail-icon icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 9h8M8 13h3M8 16h5"></path></svg>
+          </span>
+          <span class="detail-label">Identificador</span>
+          <strong>{{ user.id }}</strong>
+        </article>
+      </div>
+    </section>
+  }
+</main>
